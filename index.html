@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwaboo - Plateforme de Réservation Touristique au Bénin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+  
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+       :root {
+            --bs-benin-green: #00853F;
+            --bs-benin-yellow: #FCD116;
+            --bs-benin-red: #E8112D;
+            --bs-benin-dark: #004d26;
+            --bs-benin-sand: #F5F5DC;
+            --bs-benin-earth: #8B4513;
+        }
+
+
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--bs-benin-sand) 0%, #fff 100%);
+            min-height: 100vh;
+        }
+
+      
+        .navbar {
+            background: linear-gradient(90deg, var(--bs-benin-green) 0%, var(--bs-benin-dark) 100%);
+            border-bottom: 4px solid var(--bs-benin-yellow);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand i {
+            color: var(--bs-benin-yellow);
+            margin-right: 0.5rem;
+        }
+
+     
+        .hero-section {
+            background: linear-gradient(135deg, var(--bs-benin-green) 0%, var(--bs-benin-dark) 50%, var(--bs-benin-green) 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+      
+        .btn-benin {
+            background: linear-gradient(135deg, var(--bs-benin-yellow) 0%, #ffd700 100%);
+            color: var(--bs-benin-dark);
+            font-weight: 700;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(252, 209, 22, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-benin:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(252, 209, 22, 0.6);
+            color: var(--bs-benin-dark);
+        }
+
+        .btn-benin-green {
+            background: linear-gradient(135deg, var(--bs-benin-green) 0%, var(--bs-benin-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-benin-green:hover {
+            background: var(--bs-benin-yellow);
+            color: var(--bs-benin-dark);
+            transform: translateY(-2px);
+        }
+
+      
+        .card-activity {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            height: 100%;
+        }
+
+        .card-activity:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-activity:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bs-benin-red);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--bs-benin-green);
+            color: white;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+      
+        .form-control:focus, .form-select:focus {
+            border-color: var(--bs-benin-green);
+            box-shadow: 0 0 0 0.25rem rgba(0, 133, 63, 0.25);
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+            border: 2px solid var(--bs-benin-yellow);
+        }
+
+      
+        .modal-header {
+            background: linear-gradient(135deg, var(--bs-benin-green) 0%, var(--bs-benin-dark) 100%);
+            color: white;
+            border-bottom: 3px solid var(--bs-benin-yellow);
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+     
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1060;
+        }
+
+        .toast {
+            background: white;
+            border-left: 4px solid var(--bs-benin-green);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+      
+        @media (max-width: 768px) {
+            .hero-section { padding: 3rem 0; }
+            .hero-title { font-size: 2rem !important; }
+            .search-box { margin-top: -1.5rem; padding: 1.5rem; }
+            .price-badge { font-size: 0.9rem; padding: 0.4rem 1rem; }
+        }
+
+      
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+      
+        .filter-pill {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            margin: 0.25rem;
+            background: white;
+            border: 2px solid var(--bs-benin-green);
+            color: var(--bs-benin-green);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--bs-benin-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 133, 63, 0.3);
+        }
+
+      
+        .rating-stars {
+            color: var(--bs-benin-yellow);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+      
+        .footer-benin {
+            background: var(--bs-benin-dark);
+            color: white;
+            border-top: 4px solid var(--bs-benin-yellow);
+            margin-top: 5rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 0 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--bs-benin-yellow);
+            color: var(--bs-benin-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-compass-fill"></i>KWABOO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#" onclick="filterCategory('all')">
+                            <i class="bi bi-house-door me-1"></i>Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#activities">
+                            <i class="bi bi-grid me-1"></i>Activités
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-calendar-check me-1"></i>Mes Réservations
+                            <span class="badge bg-warning text-dark ms-1" id="reservationCount" style="display: none;">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showReservations()">Voir mes réservations</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showReservations()">Historique</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  
+    <section class="hero-section text-center text-white">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-3 animate-fade-in">Explorez le Bénin Authentique</h1>
+            <p class="lead mb-4 opacity-90 animate-fade-in delay-1">
+                Réservez des expériences uniques : des portes du lac Nokoué aux palais royaux d'Abomey
+            </p>
+            <a href="#activities" class="btn btn-benin btn-lg animate-fade-in delay-2">
+                <i class="bi bi-search me-2"></i>Découvrir les activités
+            </a>
+        </div>
+    </section>
+
+   
+    <div class="container mb-5">
+        <div class="search-box">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-8">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" id="searchInput" 
+                               placeholder="Rechercher une activité (ex: visite guidée, danse traditionnelle...)" 
+                               aria-label="Recherche">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-benin-green w-100" type="button" onclick="filterActivities()">
+                        <i class="bi bi-funnel-fill me-2"></i>Rechercher
+                    </button>
+                </div>
+            </div>
+            
+          
+            <div class="mt-4 text-center">
+                <small class="text-muted d-block mb-2 text-uppercase letter-spacing-1">Filtrer par catégorie</small>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <span class="filter-pill active" data-category="all" onclick="filterCategory('all')">Toutes</span>
+                    <span class="filter-pill" data-category="culture" onclick="filterCategory('culture')">Culture & Tradition</span>
+                    <span class="filter-pill" data-category="nature" onclick="filterCategory('nature')">Nature & Aventure</span>
+                    <span class="filter-pill" data-category="gastronomie" onclick="filterCategory('gastronomie')">Gastronomie</span>
+                    <span class="filter-pill" data-category="artisanat" onclick="filterCategory('artisanat')">Artisanat</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container mb-5" id="activities">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6" style="color: var(--bs-benin-dark);">
+                <i class="bi bi-stars me-2" style="color: var(--bs-benin-yellow);"></i>
+                Nos Expériences Béninoises
+            </h2>
+            <p class="text-muted lead">Plongez au cœur de la culture et des traditions du Bénin</p>
+        </div>
+
+        <div class="row g-4" id="activitiesContainer">
+            <!-- Activities injected by JavaScript -->
+        </div>
+
+        <!-- État vide - Alert Bootstrap -->
+        <div id="emptyState" class="alert alert-light text-center py-5 border-0 shadow-sm" style="display: none;" role="alert">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h4 class="mt-3 text-muted">Aucune activité trouvée</h4>
+            <p class="text-muted">Essayez d'autres critères de recherche</p>
+            <button class="btn btn-outline-success mt-2" onclick="resetFilters()">Réinitialiser les filtres</button>
+        </div>
+    </section>
+
+  
+    <section class="bg-white py-5 shadow-sm">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3">
+                        <div class="display-4 fw-bold text-success mb-2" id="statActivites">12</div>
+                        <div class="text-muted text-uppercase small fw-bold">Activités</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3">
+                        <div class="display-4 fw-bold text-warning mb-2" id="statVilles">6</div>
+                        <div class="text-muted text-uppercase small fw-bold">Villes</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3">
+                        <div class="display-4 fw-bold text-success mb-2" id="statGuides">8</div>
+                        <div class="text-muted text-uppercase small fw-bold">Guides Locaux</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3">
+                        <div class="display-4 fw-bold text-danger mb-2">1000%</div>
+                        <div class="text-muted text-uppercase small fw-bold">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <footer class="footer-benin py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-compass-fill me-2 text-warning"></i>KWABOO</h4>
+                    <p class="opacity-75">Votre porte d'entrée vers les trésors cachés du Bénin. Découvrez, vivez, aimez le Bénin authentique.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-warning">Contact</h5>
+                    <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>Porto-Novo, Bénin</p>
+                    <p class="mb-2"><i class="bi bi-envelope me-2"></i>merdice@kwaboo.bj</p>
+                    <p class="mb-2"><i class="bi bi-phone me-2"></i>+229 01 40 82 27 81</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-warning">Suivez-nous</h5>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="text-center opacity-75">
+                <small>&copy; 2026 Kwaboo - Tourisme Bénin. Tous droits réservés.</small>
+            </div>
+        </div>
+    </footer>
+    <div class="modal fade" id="reservationModal" tabindex="-1" aria-labelledby="reservationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="reservationModalLabel">
+                        <i class="bi bi-calendar-plus me-2"></i>Réserver une activité
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reservationForm" class="needs-validation" novalidate>
+                        <input type="hidden" id="activityId">
+                        
+                        <!-- Row 1: Info activité (readonly) -->
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">Activité</label>
+                                <input type="text" class="form-control form-control-lg" id="modalActivityName" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Prix/personne</label>
+                                <input type="text" class="form-control form-control-lg fw-bold text-success" id="modalActivityPrice" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Date et participants -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="reservationDate" class="form-label">Date souhaitée *</label>
+                                <input type="date" class="form-control" id="reservationDate" required min="">
+                                <div class="invalid-feedback">Veuillez sélectionner une date</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nbPersons" class="form-label">Nombre de personnes *</label>
+                                <select class="form-select" id="nbPersons" required onchange="updateTotal()">
+                                    <option value="1">1 personne</option>
+                                    <option value="2" selected>2 personnes</option>
+                                    <option value="3">3 personnes</option>
+                                    <option value="4">4 personnes</option>
+                                    <option value="5">5 personnes</option>
+                                    <option value="6">6 personnes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="clientName" class="form-label">Nom complet *</label>
+                                <input type="text" class="form-control" id="clientName" required placeholder="Votre nom complet">
+                                <div class="invalid-feedback">Veuillez entrer votre nom</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientPhone" class="form-label">Téléphone *</label>
+                                <input type="tel" class="form-control" id="clientPhone" required placeholder="+229 XX XX XX XX">
+                                <div class="invalid-feedback">Veuillez entrer votre numéro</div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="mb-3">
+                            <label for="clientEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="clientEmail" placeholder="votre@email.com">
+                        </div>
+
+                    
+                        <div class="mb-3">
+                            <label for="specialRequests" class="form-label">Demandes spéciales</label>
+                            <textarea class="form-control" id="specialRequests" rows="3" placeholder="Allergies, besoins particuliers..."></textarea>
+                        </div>
+
+                        
+                        <div class="alert" style="background: var(--bs-benin-sand); border-left: 4px solid var(--bs-benin-green);" role="alert">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">Total estimé:</span>
+                                <span class="fs-3 fw-bold text-danger" id="totalPrice">0 FCFA</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-benin-green px-4" onclick="confirmReservation()">
+                        <i class="bi bi-check-circle me-2"></i>Confirmer la réservation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+         
+    <div class="modal fade" id="myReservationsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2"></i>Mes Réservations</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="reservationsListContainer">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="toast-container" id="toastContainer"></div>
+
+  
+         
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+     
+        const activities = [
+            { id: 1, title: "Palais Royaux d'Abomey", category: "culture", location: "Abomey, Zou", price: 15000, duration: "4h", 
+              image: "./img/Abomey.jpg", 
+              desc: "Découvrez l'histoire des rois d'Abomey, patrimoine UNESCO. Visite guidée des palais historiques.", rating: 4.9, reviews: 128 },
+            { id: 2, title: "Lac Nokoué & Ganvié", category: "nature", location: "Ganvié, Atlantique", price: 12000, duration: "6h",
+              image: "./img/Ganvié.jpg",
+              desc: "Partez en pirogue à la découverte du village lacustre, la 'Venise de l'Afrique'.", rating: 4.8, reviews: 245 },
+            { id: 3, title: "Cuisine Béninoise", category: "gastronomie", location: "Cotonou, Littoral", price: 8000, duration: "3h",
+              image: "./img/Cuisine.jpg",
+              desc: "Apprenez l'Amiwo, le Kpétè et autres délices avec un chef local.", rating: 4.7, reviews: 89 },
+            { id: 4, title: "Tissage Traditionnel", category: "artisanat", location: "Sèmè-Podji, Ouémé", price: 6000, duration: "2h",
+              image: "./img/Tisage.jpg",
+              desc: "Initiez-vous à l'art du tissage et repartez avec votre création.", rating: 4.6, reviews: 67 },
+            { id: 5, title: "Safari Pendjari", category: "nature", location: "Atakora", price: 45000, duration: "2j",
+              image: "./img/Pendjari.jpg",
+              desc: "Observez éléphants, lions et hippos dans le parc national.", rating: 4.9, reviews: 156 },
+            { id: 6, title: "Cérémonie Vodoun", category: "culture", location: "Ouidah", price: 10000, duration: "3h",
+              image: "./img/Vodun.jpg",
+              desc: "Assistez à une cérémonie traditionnelle avec guide initié.", rating: 4.8, reviews: 203 },
+            { id: 7, title: "Vin de Palme(Sodabi)", category: "gastronomie", location: "Allada, Atlantique", price: 5000, duration: "2h",
+              image: "./img/Sodadi.jpg",
+              desc: "Découverte et dégustation du Sodabi en distillerie artisanale.", rating: 4.5, reviews: 78 },
+            { id: 8, title: "Sculpture sur Bois", category: "artisanat", location: "Cotonou, Littoral", price: 10000, duration: "4h",
+              image: "./img/Bois.jpg",
+              desc: "Apprenez la sculpture avec un maître artisan.", rating: 4.7, reviews: 45 },
+            { id: 9, title: "Mamelles de Savè", category: "nature", location: "Savè, Collines", price: 7000, duration: "5h",
+              image: "./img/Lolo.jpg",
+              desc: "Gravissez le point culminant du Bénin (658m) et sa vue panoramique.", rating: 4.6, reviews: 92 },
+            { id: 10, title: "Marché Dantokpa", category: "culture", location: "Cotonou, Littoral", price: 4000, duration: "2h",
+              image: "./img/Tokpa.jpg",
+              desc: "Plongez dans l'effervescence du plus grand marché d'Afrique de l'Ouest.", rating: 4.4, reviews: 312 },
+            { id: 11, title: "Danse Traditionnelle", category: "culture", location: "Porto-Novo, Ouémé", price: 6000, duration: "2h",
+              image: "./img/Tradidance.jpg",
+              desc: "Apprenez l'Agbadja, le Tchinkoumé et autres danses traditionnelles.", rating: 4.8, reviews: 134 },
+            { id: 12, title: "Poterie Traditionnelle", category: "artisanat", location: "Sakété, Plateau", price: 5500, duration: "3h",
+              image: "./img/Poterie.jpg",
+              desc: "Initiation à la poterie avec techniques ancestrales.", rating: 4.5, reviews: 56 }
+        ];
+
+      
+        let reservations = JSON.parse(localStorage.getItem('kwaboo_reservations')) || [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+      
+        document.addEventListener('DOMContentLoaded', () => {
+            renderActivities();
+            updateReservationCount();
+            document.getElementById('reservationDate').min = new Date().toISOString().split('T')[0];
+            
+            // Search debounce
+            let timeout;
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    currentSearch = e.target.value.toLowerCase();
+                    renderActivities();
+                }, 300);
+            });
+        });
+
+      
+        function renderActivities() {
+            const container = document.getElementById('activitiesContainer');
+            const emptyState = document.getElementById('emptyState');
+            
+            const filtered = activities.filter(a => {
+                const matchCat = currentCategory === 'all' || a.category === currentCategory;
+                const matchSearch = !currentSearch || 
+                    a.title.toLowerCase().includes(currentSearch) || 
+                    a.location.toLowerCase().includes(currentSearch) ||
+                    a.desc.toLowerCase().includes(currentSearch);
+                return matchCat && matchSearch;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            
+            container.innerHTML = filtered.map((a, i) => `
+                <div class="col-12 col-md-6 col-lg-4 col-xl-3 animate-fade-in delay-${(i % 3) + 1}">
+                    <div class="card-activity h-100 d-flex flex-column">
+                        <div class="card-img-wrapper">
+                            <img src="${a.image}" class="card-img-top" alt="${a.title}" loading="lazy"
+                                 onerror="this.src='https://via.placeholder.com/400x300/00853F/FFFFFF?text=${encodeURIComponent(a.title)}'">
+                            <span class="price-badge">${a.price.toLocaleString()} FCFA</span>
+                            <span class="category-badge">${getCategoryLabel(a.category)}</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>${a.duration}</small>
+                                <div class="rating-stars small">
+                                    ${'★'.repeat(Math.floor(a.rating))}${a.rating % 1 ? '½' : ''}
+                                    <span class="text-muted ms-1">(${a.reviews})</span>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold mb-2" style="color: var(--bs-benin-dark);">${a.title}</h5>
+                            <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.location}</p>
+                            <p class="card-text text-secondary small flex-grow-1">${a.desc.substring(0, 80)}...</p>
+                            <button class="btn btn-benin-green w-100 mt-auto" onclick="openReservation(${a.id})">
+                                <i class="bi bi-calendar-plus me-2"></i>Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+
+      
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.category === cat);
+            });
+            renderActivities();
+        }
+
+        function filterActivities() {
+            currentSearch = document.getElementById('searchInput').value.toLowerCase();
+            renderActivities();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+            renderActivities();
+        }
+
+        function getCategoryLabel(cat) {
+            const labels = { culture: 'Culture', nature: 'Nature', gastronomie: 'Gastronomie', artisanat: 'Artisanat' };
+            return labels[cat] || cat;
+        }
+
+
+        let currentActivity = null;
+
+        function openReservation(id) {
+            currentActivity = activities.find(a => a.id === id);
+            if (!currentActivity) return;
+
+            document.getElementById('activityId').value = id;
+            document.getElementById('modalActivityName').value = currentActivity.title;
+            document.getElementById('modalActivityPrice').value = currentActivity.price.toLocaleString() + ' FCFA';
+            
+            updateTotal();
+            
+            const modal = new bootstrap.Modal(document.getElementById('reservationModal'));
+            modal.show();
+        }
+
+        function updateTotal() {
+            if (!currentActivity) return;
+            const qty = parseInt(document.getElementById('nbPersons').value) || 1;
+            document.getElementById('totalPrice').textContent = (currentActivity.price * qty).toLocaleString() + ' FCFA';
+        }
+
+        document.getElementById('nbPersons').addEventListener('change', updateTotal);
+
+        function confirmReservation() {
+            const form = document.getElementById('reservationForm');
+            
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+
+            const reservation = {
+                id: Date.now(),
+                activityId: currentActivity.id,
+                activityTitle: currentActivity.title,
+                date: document.getElementById('reservationDate').value,
+                persons: document.getElementById('nbPersons').value,
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                email: document.getElementById('clientEmail').value,
+                requests: document.getElementById('specialRequests').value,
+                total: document.getElementById('totalPrice').textContent,
+                createdAt: new Date().toISOString()
+            };
+
+            reservations.push(reservation);
+            localStorage.setItem('kwaboo_reservations', JSON.stringify(reservations));
+            
+            bootstrap.Modal.getInstance(document.getElementById('reservationModal')).hide();
+            
+            showToast('Réservation confirmée !', `Votre réservation pour "${currentActivity.title}" est enregistrée.`, 'success');
+            
+            updateReservationCount();
+            form.reset();
+            form.classList.remove('was-validated');
+        }
+
+
+        function updateReservationCount() {
+            const badge = document.getElementById('reservationCount');
+            if (reservations.length) {
+                badge.textContent = reservations.length;
+                badge.style.display = 'inline';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function showReservations() {
+            const container = document.getElementById('reservationsListContainer');
+            
+            if (!reservations.length) {
+                container.innerHTML = `
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-calendar-x display-1"></i>
+                        <p class="mt-3">Aucune réservation pour le moment</p>
+                        <button class="btn btn-outline-success" data-bs-dismiss="modal" onclick="document.getElementById('activities').scrollIntoView({behavior: 'smooth'})">
+                            Découvrir les activités
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = reservations.map(r => `
+                    <div class="card mb-3 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold text-success mb-1">${r.activityTitle}</h6>
+                                    <p class="mb-1 small text-muted"><i class="bi bi-calendar me-2"></i>${new Date(r.date).toLocaleDateString('fr-FR')}</p>
+                                    <p class="mb-1 small text-muted"><i class="bi bi-people me-2"></i>${r.persons} personne(s)</p>
+                                    <p class="mb-0 fw-bold text-danger">${r.total}</p>
+                                </div>
+                                <span class="badge bg-success">Confirmée</span>
+                            </div>
+                            ${r.requests ? `<small class="text-muted mt-2 d-block"><i class="bi bi-chat-left me-1"></i>${r.requests}</small>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            new bootstrap.Modal(document.getElementById('myReservationsModal')).show();
+        }
+
+
+
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const id = 'toast-' + Date.now();
+            
+            const colors = { success: 'success', info: 'primary', error: 'danger' };
+            const icon = { success: 'check-circle', info: 'info-circle', error: 'exclamation-circle' };
+            
+            container.insertAdjacentHTML('beforeend', `
+                <div id="${id}" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header">
+                        <i class="bi bi-${icon[type]} text-${colors[type]} me-2"></i>
+                        <strong class="me-auto">${title}</strong>
+                        <small>À l'instant</small>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">${message}</div>
+                </div>
+            `);
+            
+            const toast = new bootstrap.Toast(document.getElementById(id), { delay: 5000 });
+            toast.show();
+            
+            document.getElementById(id).addEventListener('hidden.bs.toast', () => document.getElementById(id).remove());
+        }
+
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
